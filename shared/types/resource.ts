@@ -18,6 +18,12 @@ export interface Resource {
   cover: string;
 }
 
+/** 关于对话框条目。 */
+export interface AboutItem {
+  title: string;
+  content: string;
+}
+
 /** 首页「蛋仔小技巧」条目。 */
 export interface Tip {
   icon: string;

@@ -2,6 +2,8 @@
 import { computed } from 'vue';
 import { useAllResources, collectTerms } from '~/composables/useResources';
 
+usePageSeo('资源标签', '按标签检索蛋仔资源站的资源，快速找到蛋仔派对、壁纸、工具等相关内容。');
+
 const all = useAllResources();
 const terms = computed(() => collectTerms('tags', all.value));
 </script>

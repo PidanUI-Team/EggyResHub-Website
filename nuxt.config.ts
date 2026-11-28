@@ -105,6 +105,8 @@ export default defineNuxtConfig({
   app: {
     baseURL: '/',
     head: {
+      // 默认标题：页面各自 useHead 覆盖，error.vue / 404 等没有设标题时兜底
+      title: '蛋仔资源站 · 一站式获取蛋仔派对相关资源',
       htmlAttrs: { lang: 'zh-CN' },
       meta: [
         { name: 'author', content: SITE.author },

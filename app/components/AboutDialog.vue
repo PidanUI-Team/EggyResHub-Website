@@ -21,10 +21,7 @@ defineExpose({ open: () => (open.value = true) });
         <p class="text-body-1 mb-5">{{ ABOUT_INTRO }}</p>
         <div v-for="item in ABOUT_ITEMS">
           <h3 class="about-h">{{ item.title }}</h3>
-          <p v-if="typeof item.content === 'string'" class="text-body-2 mb-4">{{ item.content }}</p>
-          <ul v-if="Array.isArray(item.content)" class="about-list">
-            <li v-for="text in item.content">{{ text }}</li>
-          </ul>
+          <p class="text-body-2 mb-4">{{ item.content }}</p>
         </div>
       </VCardText>
     </VCard>

@@ -2,6 +2,8 @@
 import { computed } from 'vue';
 import { useAllResources, listFolders } from '~/composables/useResources';
 
+usePageSeo('资源分类', '按文件夹与分类浏览蛋仔资源站的壁纸、桌面组件、工具与教程。');
+
 // 分类三层结构 · 第一层：文件夹（content/<folder>/）
 const all = useAllResources();
 const folders = computed(() => listFolders(all.value));

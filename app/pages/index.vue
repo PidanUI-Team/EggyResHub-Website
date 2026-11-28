@@ -6,11 +6,16 @@
 // 风格模仿 SmartTeachNanfang（渐变 Hero + 卡片面板）。
 import { SITE, LATEST_COUNT } from '#shared/site';
 import { useAllResources, latestResources, stickyResources } from '~/composables/useResources';
-import { HOME_TIPS, SOCIAL_LINKS } from '~/data/home';
+import { HOME_TIPS, ANNOUNCEMENTS } from '~/data/home';
 
 const all = useAllResources();
 const latest = computed(() => latestResources(all.value, LATEST_COUNT));
 const sticky = computed(() => stickyResources(all.value));
+
+usePageSeo(
+  '蛋仔资源站 · 一站式获取蛋仔相关资源',
+  '蛋仔资源站提供壁纸、桌面组件、实用工具与教程等蛋仔派对相关资源，支持分类浏览、标签检索与全文搜索。',
+);
 </script>
 
 <template>
@@ -68,8 +73,7 @@ const sticky = computed(() => stickyResources(all.value));
         <template #prepend>
           <Icon name="mdi:information-outline" size="20" aria-hidden="true" />
         </template>
-        <p>本站已于 2024 年 6 月 1 日正式上线，欢迎大家访问和使用！</p>
-        <p>后续将持续更新更多优质资源和实用技巧，敬请期待。</p>
+        <p v-for="announcement in ANNOUNCEMENTS">{{ announcement }}</p>
       </VAlert>
     </section>
 

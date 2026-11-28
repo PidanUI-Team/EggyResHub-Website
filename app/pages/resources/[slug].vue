@@ -34,10 +34,10 @@ const next = computed(() =>
     : undefined,
 );
 
-useSeoMeta({
-  title: () => title.value,
-  description: () => String(meta.value.description ?? ''),
-});
+usePageSeo(
+  computed(() => title.value),
+  computed(() => String(meta.value.description ?? '')),
+);
 </script>
 
 <template>

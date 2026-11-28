@@ -31,7 +31,7 @@ function onInput(event: Event) {
   writeKeywordToUrl();
 }
 
-useSeoMeta({ title: '搜索资源' });
+usePageSeo('搜索资源', '在蛋仔资源站检索壁纸、桌面组件、实用工具与教程。');
 </script>
 
 <template>

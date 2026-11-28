@@ -11,6 +11,11 @@ const isCategoryRoute = computed(() => Boolean(route.params.category));
 const all = useAllResources();
 const terms = computed(() => collectTermsInFolder(all.value, folder.value));
 const folderCount = computed(() => all.value.filter((item) => item.folder === folder.value).length);
+
+usePageSeo(
+  computed(() => `${folderLabel(folder.value)} · 资源分类`),
+  computed(() => folderDescription(folder.value) || '按分类浏览该文件夹下的蛋仔资源。'),
+);
 </script>
 
 <template>

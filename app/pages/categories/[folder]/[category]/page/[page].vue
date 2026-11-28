@@ -9,6 +9,15 @@ const folder = () => String(route.params.folder ?? '');
 const category = () => String(route.params.category ?? '');
 const page = computed(() => Number(route.params.page) || 1);
 const { title, summary, source } = useCategoryView(folder, category);
+
+usePageSeo(
+  computed(() => {
+    const label = folderLabel(folder());
+    const base = label === category() ? `分类：${category()}` : `${label} · ${category()}`;
+    return withPageSuffix(base, page.value);
+  }),
+  computed(() => `${folderLabel(folder())}下「${category()}」分类的蛋仔资源。`),
+);
 </script>
 
 <template>

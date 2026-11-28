@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { COMMUNITIES } from '~/data/communities';
+
+usePageSeo('社区推广', '蛋仔资源站收录的数码科技与蛋仔爱好者社区，欢迎一起交流。');
 </script>
 
 <template>
