@@ -4,14 +4,14 @@
 
 ## 项目概况
 
-| 项       | 值                                                                                            |
-| -------- | --------------------------------------------------------------------------------------------- |
-| 定位     | 蛋仔相关资源的集中展示与检索站点，纯静态（SSG），assets-only Worker 部署于 Cloudflare Workers |
-| 计划地址 | https://eggyreshub.skystarlight.top                                                           |
-| 技术栈   | Nuxt 4.6.4（SSG）+ @nuxt/content + Vuetify 4.3.4 + TypeScript 6.0.2 + Sass                    |
-| 包管理   | pnpm（`packageManager` 锁定），CI 用 `pnpm install --frozen-lockfile`                         |
-| 发布流程 | Cloudflare Workers Builds 连接 Git 仓库，main 推送自动构建部署；CI 只校验不部署               |
-| 许可证   | AGPL-3.0（见 LICENSE）                                                                        |
+| 项       | 值                                                                                                           |
+| -------- | ------------------------------------------------------------------------------------------------------------ |
+| 定位     | 蛋仔相关资源的集中展示与检索站点，纯静态（SSG），assets-only Worker 部署于 Cloudflare Workers                |
+| 计划地址 | https://eggyreshub.skystarlight.top                                                                          |
+| 技术栈   | Nuxt 4.7.0（SSG，`future.compatibilityVersion: 5`）+ @nuxt/content + Vuetify 4.3.4 + TypeScript 6.0.2 + Sass |
+| 包管理   | pnpm（`packageManager` 锁定），CI 用 `pnpm install --frozen-lockfile`                                        |
+| 发布流程 | Cloudflare Workers Builds 连接 Git 仓库，main 推送自动构建部署；CI 只校验不部署                              |
+| 许可证   | AGPL-3.0（见 LICENSE）                                                                                       |
 
 ## 常用命令
 
@@ -40,6 +40,14 @@ pnpm format:check        # 只检查不写入（CI 用）
 - Vuetify Sass 变量入口是 `app/assets/styles/settings.scss`（`@use 'vuetify/settings' with (...)`），由 `vuetify-nuxt-module` 的 `styles.configFile` 注入；该文件只放静态令牌，不含运行时颜色。
 - `_vars.scss` 只含纯变量定义，不含任何 `@use` / 规则——否则会破坏 Vuetify settings 的 `@use` 顺序约束。
 
+### 禁止注入式增强（硬性规则）
+
+- **禁止在 `public/` 下新增 JS / CSS，再通过 `app.head` 的 `link` / `script` 注入它们来做功能增强。** 需要新交互就写 Vue 组件（`app/components/*.vue`）、composable（`app/composables/`）或客户端插件（`app/plugins/*.client.ts`）；需要新样式就写进 `app/assets/styles/` 或组件的 `<style scoped>`。`nuxt.config.ts` 的 `app.head` 只用于**站点元信息**、**首帧标记脚本**与**下列两处例外**，不放本站自己写的业务逻辑；字体也不从这里从 CDN 引（见「字体与图标」）。
+- 为什么：注入层绕开 Vue 组件树与 SPA 路由——脚本只在首次加载扫一遍 DOM，站内跳转后新增页面不会被处理；`public/` 的 CSS 拿不到 `@layer components`，只能靠 `!important` 和特异性堆叠压既有规则；而且 `public/` 是原样拷贝，oxlint / tsc / 构建都不检查，等于在受管代码之外开了个无人守的口子。
+- **`public/` 例外一：`giscus/`**——`{light,dark}.css` 是 giscus iframe 跨源拉取的第三方评论皮肤，必须公网可访问的独立 URL，不属于本站样式。这两份皮肤必须由 `public/_headers` 补 `Access-Control-Allow-Origin: *`（Workers 静态资源默认不带 CORS 头，缺了 giscus 会拦掉样式表、退回默认皮肤）。
+- **`public/` 例外二：`_support/`**——`detect-browser-version.js` 与 `index.htm` 是**旧浏览器迁移提醒页**，专门给不支持本站现代技术栈的老浏览器用：检测脚本必须以普通 `<script src="/_support/detect-browser-version.js">` 外置并在首帧执行（走 `app.head.script`，`tagPriority: 'critical'`），命中旧浏览器时跳到 `index.htm` 提示迁移。它刻意不进主构建链、也不需要 SPA 接管，所以**必须外置**。`index.htm` 只是独立静态页，**不属于本网站的任何路由**，也不进 `build/content-index.ts` 的 `buildRoutes()` / sitemap；改动它时不要试图把它改成 Nuxt 页面或加进路由表。
+- 除上述两处外，`public/` 只放**原样发给浏览器、不需要加工的资源**：图片、`favicon`、`_headers` 之类。**不要新增注入式 JS / CSS，也不要在 `public/` 放字体文件。**
+
 ### 代码风格
 
 - **语句一律带分号**（Prettier `semi: true`），不采用无分号风格。
@@ -53,6 +61,8 @@ pnpm format:check        # 只检查不写入（CI 用）
 - **新增页面必须同步 `build/content-index.ts` 的 `buildRoutes()`**，`crawlLinks: false` 下没登记的页线上就是 404。
 - 中文分类 / 标签名传给 `prerender:routes` 用**原始 UTF-8**，不要预先编码；拼链接时才 `encodeURIComponent`。
 - 站内链接一律 `<NuxtLink :to>`，严禁裸 `<a href>` 指向站内路由；站外链接 `target="_blank" rel="noopener noreferrer"`（正文由 `rehype-external-links.ts` 构建期处理）。
+- **站内路由一律不带尾斜杠**（`/resources`、`/categories`、`/tags`、`/categories/<folder>/<category>`）；页内分页链接由 `ResourceListView.pageHref()` 统一生成。带尾斜杠会退化成整页跳转，破坏页面过渡。
+- 每个实质页面都要用 `usePageSeo(标题, 描述)` 写 title / description / OG；分页标题用 `withPageSuffix()` 追加「· 第 N 页」。`app.vue` 的全局 `titleTemplate` 补「· 蛋仔资源站」后缀，已含品牌名的不重复追加（`shared/utils/title.ts`）。
 - 内容 frontmatter：`title / date / categories / tags / description / stickypost / cover`；字段类型在 `content.config.ts` 用 zod 声明，**新增字段先改 schema**。
 - `date` 按字符串接收，须经 `shared/utils/date.ts` 的 UTC 解析，避免构建机时区漂移。
 - 资源文档按 `content/<folder>/<slug>.md` 存放：文件夹是分类页第一层，分类页统一为 文件夹 → 分类 → 文章 三层（`/categories/` → `/categories/<folder>` → `/categories/<folder>/<category>/`）；分类来自 frontmatter 的 `categories`，详情页统一为 `/resources/<slug>`。
@@ -82,15 +92,15 @@ app/                       # 页面 / 布局 / 组件 / composables / data / ass
 ├─ pages/                  # 首页 / 资源 / 分类 / 标签 / 友链 / 社区 / 搜索 / 详情
 ├─ components/             # 卡片 / 轮播 / 对话框 / Giscus 等
 │  └─ content/             # Prose 覆盖：ProsePre / ProseTable / ProseH2/H3 / ProseUl/Ol/Li
-├─ composables/            # useSiteTheme / useResources / useSearch / useSidebar
-├─ data/                   # nav / home / links / communities / about
+├─ composables/            # useSiteTheme / useResources / useSearch / useSidebar / usePageSeo
+├─ data/                   # nav / home / links / communities / about / folders
 └─ assets/styles/          # settings.scss / _vars.scss / main / prose / animation
-content/                   # 资源文档（任意层级，分类由 frontmatter 决定）
-shared/                    # site.ts（SITE / PAGE_SIZE / GISCUS）、types、utils
+content/                   # 资源文档（content/<folder>/<slug>.md，分类由 frontmatter 决定）
+shared/                    # site.ts（SITE / PAGE_SIZE / GISCUS）、types、utils（title / post / date / content）
 build/                     # content-index.ts（路由枚举）、rehype-external-links.ts
 server/routes/api/         # 构建期静态 JSON
 scripts/                   # generate-sitemap / sync-fonts / verify-output
-public/                    # images / giscus 皮肤 / _headers
+public/                    # images / _headers / giscus 皮肤 / _support（旧浏览器迁移提醒，见「禁止注入式增强」）
 ```
 
 不要提交 `.nuxt/`、`.output/`、`.data/`、`.wrangler/`、`dist/`、`public/fonts/`、`node_modules/`（已在 `.gitignore`）。
