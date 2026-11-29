@@ -108,7 +108,7 @@ export function buildRoutes(): string[] {
     '/links',
     '/community',
     '/settings',
-    '/search/',
+    '/search',
     '/404.html',
     '/api/catalog.json',
     '/api/search.json',
