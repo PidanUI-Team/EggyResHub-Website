@@ -36,10 +36,10 @@ export const THEME_COLOR_STORAGE_KEY = 'eggyreshub-theme-color';
  * 站点正式接入仓库后需替换 repo / repoId / category / categoryId。
  */
 export const GISCUS = {
-  repo: 'PidanUI-Team/PidanUI-Website',
-  repoId: 'R_kgDOU8wvkw',
+  repo: 'PidanUI-Team/EggyResHub-Website',
+  repoId: 'R_kgDOV4kvlg',
   category: 'Announcements',
-  categoryId: 'DIC_kwDOU8wvk84DHGnO',
+  categoryId: 'DIC_kwDOV4kvls4DMO66',
   mapping: 'pathname',
   strict: '0',
   reactionsEnabled: '1',

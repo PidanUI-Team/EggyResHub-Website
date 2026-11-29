@@ -2,9 +2,9 @@
 // Giscus 评论：客户端按路由动态注入脚本，兼容 SPA 导航。
 // - 懒初始化：滚到附近（rootMargin 400px）才拉取第三方脚本，减少首屏开销
 // - 骨架占位：iframe 就绪前保持视觉填充
-// - 配色跟随站点主题：手动切换深浅色时通过 postMessage 同步
+// - 配色跟随站点主题：用 Giscus 内置 light / dark 主题，手动切换深浅色时 postMessage 同步
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { GISCUS, SITE } from '#shared/site';
+import { GISCUS } from '#shared/site';
 import { initTheme, onThemeChange, resolvedDark } from '~/composables/useSiteTheme';
 
 const route = useRoute();
@@ -18,14 +18,9 @@ let visibilityObserver: IntersectionObserver | null = null;
 let stopThemeWatch: (() => void) | null = null;
 let fallbackTimer: number | null = null;
 
-/** 当前应使用的品牌样式表（绝对地址，giscus 只接受公网可访问 URL）。
- * 用当前 https 源而非写死域名，天然免疫域名迁移 / Workers 预览域。
- * Cloudflare Workers 静态资源默认不带 CORS，需 public/_headers 给 /giscus/* 补 ACAO。 */
+/** Giscus 内置主题名（light / dark），跟随站点深浅色，无需自定义 CSS 或 CORS。 */
 function giscusTheme(): string {
-  const theme = resolvedDark.value ? 'dark' : 'light';
-  const origin = typeof window === 'undefined' ? '' : window.location.origin;
-  const base = origin.startsWith('https://') ? origin : SITE.mainUrl;
-  return new URL(`/giscus/${theme}.css`, `${base}/`).href;
+  return resolvedDark.value ? 'dark' : 'light';
 }
 
 /** 已加载的 iframe 无法改属性，需通过 postMessage 通知其切换配色 */

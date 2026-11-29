@@ -44,11 +44,10 @@ pnpm format:check        # 只检查不写入（CI 用）
 
 ### 禁止注入式增强（硬性规则）
 
-- **禁止在 `public/` 下新增 JS / CSS，再通过 `app.head` 的 `link` / `script` 注入它们来做功能增强。** 需要新交互就写 Vue 组件（`app/components/*.vue`）、composable（`app/composables/`）或客户端插件（`app/plugins/*.client.ts`）；需要新样式就写进 `app/assets/styles/` 或组件的 `<style scoped>`。`nuxt.config.ts` 的 `app.head` 只用于**站点元信息**、**首帧标记脚本**与**下列两处例外**，不放本站自己写的业务逻辑；字体也不从这里从 CDN 引（见「字体与图标」）。
+- **禁止在 `public/` 下新增 JS / CSS，再通过 `app.head` 的 `link` / `script` 注入它们来做功能增强。** 需要新交互就写 Vue 组件（`app/components/*.vue`）、composable（`app/composables/`）或客户端插件（`app/plugins/*.client.ts`）；需要新样式就写进 `app/assets/styles/` 或组件的 `<style scoped>`。`nuxt.config.ts` 的 `app.head` 只用于**站点元信息**、**首帧标记脚本**与**下列唯一例外**，不放本站自己写的业务逻辑；字体也不从这里从 CDN 引（见「字体与图标」）。
 - 为什么：注入层绕开 Vue 组件树与 SPA 路由——脚本只在首次加载扫一遍 DOM，站内跳转后新增页面不会被处理；`public/` 的 CSS 拿不到 `@layer components`，只能靠 `!important` 和特异性堆叠压既有规则；而且 `public/` 是原样拷贝，oxlint / tsc / 构建都不检查，等于在受管代码之外开了个无人守的口子。
-- **`public/` 例外一：`giscus/`**——`{light,dark}.css` 是 giscus iframe 跨源拉取的第三方评论皮肤，必须公网可访问的独立 URL，不属于本站样式。这两份皮肤必须由 `public/_headers` 补 `Access-Control-Allow-Origin: *`（Workers 静态资源默认不带 CORS 头，缺了 giscus 会拦掉样式表、退回默认皮肤）。
-- **`public/` 例外二：`_support/`**——`detect-browser-version.js` 与 `index.htm` 是**旧浏览器迁移提醒页**，专门给不支持本站现代技术栈的老浏览器用：检测脚本必须以普通 `<script src="/_support/detect-browser-version.js">` 外置并在首帧执行（走 `app.head.script`，`tagPriority: 'critical'`），命中旧浏览器时跳到 `index.htm` 提示迁移。它刻意不进主构建链、也不需要 SPA 接管，所以**必须外置**。`index.htm` 只是独立静态页，**不属于本网站的任何路由**，也不进 `build/content-index.ts` 的 `buildRoutes()` / sitemap；改动它时不要试图把它改成 Nuxt 页面或加进路由表。
-- 除上述两处外，`public/` 只放**原样发给浏览器、不需要加工的资源**：图片、`favicon`、`_headers` 之类。**不要新增注入式 JS / CSS，也不要在 `public/` 放字体文件。**
+- **`public/` 唯一例外：`_support/`**——`detect-browser-version.js` 与 `index.htm` 是**旧浏览器迁移提醒页**，专门给不支持本站现代技术栈的老浏览器用：检测脚本必须以普通 `<script src="/_support/detect-browser-version.js">` 外置并在首帧执行（走 `app.head.script`，`tagPriority: 'critical'`），命中旧浏览器时跳到 `index.htm` 提示迁移。它刻意不进主构建链、也不需要 SPA 接管，所以**必须外置**。`index.htm` 只是独立静态页，**不属于本网站的任何路由**，也不进 `build/content-index.ts` 的 `buildRoutes()` / sitemap；改动它时不要试图把它改成 Nuxt 页面或加进路由表。
+- 除上述例外外，`public/` 只放**原样发给浏览器、不需要加工的资源**：图片、`favicon`、`_headers` 之类。**不要新增注入式 JS / CSS，也不要在 `public/` 放字体文件。**
 
 ### 代码风格
 
@@ -86,8 +85,8 @@ pnpm format:check        # 只检查不写入（CI 用）
 
 ### Giscus
 
-- 配置在 `shared/site.ts` 的 `GISCUS`；皮肤 `public/giscus/{light,dark}.css` 由 `public/_headers` 补 ACAO（Workers 默认不带 CORS，缺了评论主题失效）。
-- 组件懒加载 + SPA 路由重建 + postMessage 换肤，改动时保持这三个机制。
+- 配置在 `shared/site.ts` 的 `GISCUS`（repo / repoId / categoryId 指向本站仓库）；主题用 Giscus 内置的 `light` / `dark`，跟随站点深浅色，不再有自定义皮肤 CSS，也不需要 CORS 头。
+- 组件懒加载 + SPA 路由重建 + postMessage 换肤，改动时保持这三个机制（换肤用 `setConfig.theme` 传内置主题名）。
 
 ### 目录结构
 
@@ -106,7 +105,7 @@ shared/                    # site.ts（SITE / PAGE_SIZE / GISCUS）、types、ut
 build/                     # content-index.ts（路由枚举）、rehype-external-links.ts
 server/routes/api/         # 构建期静态 JSON
 scripts/                   # generate-sitemap / sync-fonts / verify-output
-public/                    # images / _headers / giscus 皮肤 / _support（旧浏览器迁移提醒，见「禁止注入式增强」）
+public/                    # images / _headers / _support（旧浏览器迁移提醒，见「禁止注入式增强」）
 ```
 
 不要提交 `.nuxt/`、`.output/`、`.data/`、`.wrangler/`、`dist/`、`public/fonts/`、`node_modules/`（已在 `.gitignore`）。
