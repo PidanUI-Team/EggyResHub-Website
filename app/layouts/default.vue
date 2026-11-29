@@ -9,11 +9,13 @@
 import { ref, watch, onMounted } from 'vue';
 import { useTheme } from 'vuetify';
 import { SITE } from '#shared/site';
+import { findThemeColor } from '#shared/theme-colors';
 import { MAIN_NAV } from '~/data/nav';
 import { fetchResources } from '~/composables/useResources';
 import { sidebarOpen, toggleSidebar, closeSidebarOnMobile } from '~/composables/useSidebar';
 import { useSiteTheme } from '~/composables/useSiteTheme';
 import { useTopbarAccent } from '~/composables/useTopbarAccent';
+import { useThemeColor } from '~/composables/useThemeColor';
 import { openSearchDialog } from '~/composables/useSearch';
 
 // 渲染前填充数据（写进 useState，随 payload 序列化）
@@ -21,6 +23,7 @@ await fetchResources();
 
 const { resolvedDark } = useSiteTheme();
 const { accent } = useTopbarAccent();
+const { currentKey } = useThemeColor();
 // SSR 首帧按 surface 渲染，挂载后读到的开关值才生效，避免 hydration 不一致。
 const mounted = ref(false);
 onMounted(() => {
@@ -33,9 +36,22 @@ const vTheme = useTheme();
 function syncVuetifyTheme(dark: boolean): void {
   vTheme.global.name.value = dark ? 'dark' : 'light';
 }
+
+// 把选中的主题色板写进 Vuetify 运行时主题（浅/深两套一起改）。
+// 用 Vuetify 的响应式 themes 表直接改色值，CSS 变量会自动重算。
+function applyThemeColor(key: string): void {
+  const shades = findThemeColor(key).shades;
+  const themes = vTheme.themes.value;
+  themes.light!.colors.primary = shades.light.primary;
+  themes.light!.colors['primary-soft'] = shades.light.soft;
+  themes.dark!.colors.primary = shades.dark.primary;
+  themes.dark!.colors['primary-soft'] = shades.dark.soft;
+}
 onMounted(() => {
   syncVuetifyTheme(resolvedDark.value);
   watch(resolvedDark, syncVuetifyTheme);
+  applyThemeColor(currentKey.value);
+  watch(currentKey, applyThemeColor);
 });
 
 function onOpenSearch(event: MouseEvent): void {

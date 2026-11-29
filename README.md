@@ -32,6 +32,8 @@
 
 每个页面都用 `usePageSeo` 输出标题、描述与 OG 标签，标题由全局模板补「· 蛋仔资源站」后缀。分类页统一为 **文件夹 → 分类 → 文章** 三层；文件夹来自 `content/` 的一级目录，分类来自文章 frontmatter 的 `categories`。
 
+`/settings` 可调整主题色（10 款 Material Design 色板，默认深蓝 indigo）、顶栏是否显示主题色、深浅模式，并查看关于本站。色板定义在 `shared/theme-colors.ts`，新增颜色只需在那里加一项。
+
 ## 技术栈
 
 | 项           | 选型                                                                                                                                        |

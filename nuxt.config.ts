@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { buildRoutes } from './build/content-index.ts';
 import { rehypeExternalLinksBlank } from './build/rehype-external-links.ts';
 import { SITE, THEME_STORAGE_KEY } from './shared/site.ts';
+import { findThemeColor, DEFAULT_THEME_COLOR } from './shared/theme-colors.ts';
 import { SVG_MODE_ICONS } from './shared/icons.ts';
 
 // ============================================================
@@ -44,6 +45,9 @@ const FONT_LINKS = isDev
 // 的「必须最先加载」约束。
 const VARS_DIR = fileURLToPath(new URL('./app/assets/styles', import.meta.url));
 
+// 默认主题色：取自 MD 调色板（见 shared/theme-colors.ts），SSR 首帧即用此值。
+const DEFAULT_SHADES = findThemeColor(DEFAULT_THEME_COLOR).shades;
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-11-01',
   ssr: true,
@@ -77,9 +81,9 @@ export default defineNuxtConfig({
           light: {
             dark: false,
             colors: {
-              // 默认配色参考 PidanUI 官网（品牌黄）
-              primary: '#ff9f1a',
-              'primary-soft': '#ffc53d',
+              // 默认主题色为 MD indigo，运行时可在设置页切换（见 useThemeColor）
+              primary: DEFAULT_SHADES.light.primary,
+              'primary-soft': DEFAULT_SHADES.light.soft,
               secondary: '#8b5cf6',
               background: '#fafbfc',
               surface: '#ffffff',
@@ -89,8 +93,8 @@ export default defineNuxtConfig({
           dark: {
             dark: true,
             colors: {
-              primary: '#ffc53d',
-              'primary-soft': '#ff9f1a',
+              primary: DEFAULT_SHADES.dark.primary,
+              'primary-soft': DEFAULT_SHADES.dark.soft,
               secondary: '#a78bfa',
               background: '#121316',
               surface: '#1c1e22',

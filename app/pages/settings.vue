@@ -1,15 +1,18 @@
 <script setup lang="ts">
-// 站点设置：顶栏主题色开关 + 深色模式下拉 + 关于对话框入口。
-// 顶栏主题色由 useTopbarAccent 的模块级 ref 共享；深色模式直接绑定
-// useSiteTheme 的 mode（顶栏 ThemeToggle 改的是同一份状态）。
+// 站点设置：顶栏主题色开关 + 主题色下拉 + 深色模式下拉 + 关于对话框入口。
+// 顶栏主题色由 useTopbarAccent 共享；主题色板来自 shared/theme-colors.ts；
+// 深色模式直接绑定 useSiteTheme 的 mode（与顶栏切换按钮共享）。
 import { computed, onMounted, ref } from 'vue';
+import { DEFAULT_THEME_COLOR, themeColorItems } from '#shared/theme-colors';
 import { useSiteTheme, type ThemeMode } from '~/composables/useSiteTheme';
 import { setTopbarAccent, useTopbarAccent } from '~/composables/useTopbarAccent';
+import { setThemeColor, useThemeColor } from '~/composables/useThemeColor';
 
-usePageSeo('站点设置', '调整蛋仔资源站的顶栏外观、深色模式与站点信息。');
+usePageSeo('站点设置', '调整蛋仔资源站的主题色、顶栏外观、深色模式与站点信息。');
 
 const { mode, setMode } = useSiteTheme();
 const { accent } = useTopbarAccent();
+const { currentKey } = useThemeColor();
 
 // SSR 首帧按默认渲染，挂载后再显示真实值，避免 hydration 不一致。
 const mounted = ref(false);
@@ -25,6 +28,7 @@ const THEME_OPTIONS: { value: ThemeMode; title: string }[] = [
 
 const shownMode = computed<ThemeMode>(() => (mounted.value ? mode.value : 'auto'));
 const shownAccent = computed(() => mounted.value && accent.value);
+const shownColorKey = computed(() => (mounted.value ? currentKey.value : DEFAULT_THEME_COLOR));
 
 const aboutRef = ref<InstanceType<typeof AboutDialog> | null>(null);
 </script>
@@ -50,6 +54,25 @@ const aboutRef = ref<InstanceType<typeof AboutDialog> | null>(null);
             color="primary"
             aria-label="在网站顶栏显示主题色"
             @update:model-value="setTopbarAccent"
+          />
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-row__text">
+            <p class="setting-row__title">主题色</p>
+            <p class="setting-row__hint">选择站点主色调，基于 Material Design 调色板</p>
+          </div>
+          <VSelect
+            :model-value="shownColorKey"
+            :items="themeColorItems()"
+            item-title="title"
+            item-value="value"
+            :disabled="!mounted"
+            hide-details
+            color="primary"
+            class="setting-row__select"
+            aria-label="主题色"
+            @update:model-value="setThemeColor"
           />
         </div>
 

@@ -76,7 +76,9 @@ pnpm format:check        # 只检查不写入（CI 用）
 
 ### 主题
 
-- 三态主题由 `app/composables/useSiteTheme.ts` 独占（写 `<html data-theme>` + `.dark` / `.light`），首帧防闪由 `nuxt.config.ts` 的 critical 内联脚本负责，storage key 是 `THEME_STORAGE_KEY`，两处必须一致。
+- 三态主题（深浅）由 `app/composables/useSiteTheme.ts` 独占（写 `<html data-theme>` + `.dark` / `.light`），首帧防闪由 `nuxt.config.ts` 的 critical 内联脚本负责，storage key 是 `THEME_STORAGE_KEY`，两处必须一致。
+- **主题色（primary）**：色板定义在 `shared/theme-colors.ts`（单一数据源，取 Vuetify MD 调色板色值，默认 indigo）。新增色板只需往 `THEME_COLORS` 加一项，下拉菜单、持久化、运行时换色自动包含。设置页下拉通过 `useThemeColor` 改 `currentKey`；布局用 `useTheme().themes.value` 把对应深浅色值写进 `primary` / `primary-soft`，storage key 是 `THEME_COLOR_STORAGE_KEY`。**不要在组件里手写主题色 hex，也不要改 `nuxt.config.ts` 里各色值——它们从 `DEFAULT_SHADES` 派生。**
+- 顶栏是否用主题色填充由 `useTopbarAccent` 控制（`TOPBAR_ACCENT_STORAGE_KEY`），与主题色选择是两件事。
 - 布局里用 `useTheme()`（Vuetify）把 `resolvedDark` 同步到 `vTheme.global.name`，让组件颜色跟着切。
 
 ### Giscus

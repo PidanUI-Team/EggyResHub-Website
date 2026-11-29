@@ -28,6 +28,9 @@ export const THEME_STORAGE_KEY = 'eggyreshub-theme';
 /** localStorage 存储「顶栏是否使用主题色」的 key（站点设置页开关） */
 export const TOPBAR_ACCENT_STORAGE_KEY = 'eggyreshub-topbar-accent';
 
+/** localStorage 存储主题色板 key（站点设置页下拉） */
+export const THEME_COLOR_STORAGE_KEY = 'eggyreshub-theme-color';
+
 /**
  * Giscus 评论配置：配置先复制 PidanUI 官网占位，主题皮肤直接从其官网复制。
  * 站点正式接入仓库后需替换 repo / repoId / category / categoryId。
