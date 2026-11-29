@@ -221,28 +221,6 @@ usePageSeo(
   line-height: 1.6;
   color: rgba(var(--v-theme-on-surface), 0.65);
 }
-.home-social {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.home-social__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  text-decoration: none;
-  font-size: 0.9rem;
-  color: rgb(var(--v-theme-on-surface));
-  background: rgb(var(--v-theme-surface));
-  border: 1px solid rgba(var(--v-theme-on-surface), 0.12);
-  border-radius: 999px;
-  transition: border-color $transition-fast ease;
-  &:hover {
-    border-color: rgb(var(--v-theme-primary));
-  }
-}
-
 @media (max-width: $breakpoint-lg) {
   .home-top__grid {
     --home-panel-height: auto;

@@ -9,25 +9,10 @@ export interface FolderMeta {
 }
 
 export const FOLDER_META: Record<string, FolderMeta> = {
-  widgets: {
-    label: '桌面组件',
-    icon: 'mdi:widgets-outline',
-    description: '时钟、动态岛等桌面挂件',
-  },
-  wallpapers: {
-    label: '壁纸',
-    icon: 'mdi:image-outline',
-    description: '蛋仔风格桌面壁纸',
-  },
-  tools: {
-    label: '实用工具',
-    icon: 'mdi:tools',
-    description: '配色、裁剪等小工具',
-  },
-  tutorials: {
-    label: '使用教程',
-    icon: 'mdi:book-open-variant',
-    description: '安装与上手指南',
+  'desktop-beautification': {
+    label: '桌面美化',
+    icon: 'mdi:palette-outline',
+    description: '经过美化魔改的系统镜像，以及桌面美化工具。',
   },
 };
 

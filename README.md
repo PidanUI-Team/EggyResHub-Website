@@ -18,29 +18,30 @@
 
 本站是纯静态站（SSG），页面即路由，全部路由不带尾斜杠：
 
-| 路由                                       | 页面                                                   |
-| ------------------------------------------ | ------------------------------------------------------ |
-| `/`                                        | 首页：特色轮播 + 最新资源 + 蛋仔小技巧 + 社交链接       |
-| `/resources`、`/resources/page/<n>`        | 全部资源（置顶优先，按发布时间排列）                   |
-| `/resources/<slug>`                        | 资源详情（正文由内容库渲染）                           |
-| `/categories`                              | 资源分类第一层：按文件夹浏览                           |
-| `/categories/<folder>`                     | 第二层：该文件夹下的分类                               |
-| `/categories/<folder>/<category>`          | 第三层：该分类下的文章（含 `/page/<n>` 分页）          |
-| `/tags`、`/tags/<name>`                    | 资源标签索引与标签下的文章（含分页）                   |
-| `/search`                                  | 全站检索（无 JS 降级入口）                             |
-| `/links`、`/community`                     | 友情链接、社区推广                                     |
+| 路由                                | 页面                                              |
+| ----------------------------------- | ------------------------------------------------- |
+| `/`                                 | 首页：特色轮播 + 最新资源 + 蛋仔小技巧 + 社交链接 |
+| `/resources`、`/resources/page/<n>` | 全部资源（置顶优先，按发布时间排列）              |
+| `/resources/<slug>`                 | 资源详情（正文由内容库渲染）                      |
+| `/categories`                       | 资源分类第一层：按文件夹浏览                      |
+| `/categories/<folder>`              | 第二层：该文件夹下的分类                          |
+| `/categories/<folder>/<category>`   | 第三层：该分类下的文章（含 `/page/<n>` 分页）     |
+| `/tags`、`/tags/<name>`             | 资源标签索引与标签下的文章（含分页）              |
+| `/search`                           | 全站检索（无 JS 降级入口）                        |
+| `/links`、`/community`              | 友情链接、社区推广                                |
 
 每个页面都用 `usePageSeo` 输出标题、描述与 OG 标签，标题由全局模板补「· 蛋仔资源站」后缀。分类页统一为 **文件夹 → 分类 → 文章** 三层；文件夹来自 `content/` 的一级目录，分类来自文章 frontmatter 的 `categories`。
 
 ## 技术栈
-|项|选型|
-|--|--|
-|框架|[Nuxt 4.7](https://nuxt.com/)（Nitro 预渲染 + SSG，`future.compatibilityVersion: 5` 预览 Nuxt 5 行为，`nitro.prerender.failOnError: true`）|
-|内容层|[@nuxt/content v3](https://content.nuxt.com/)（Markdown 内容库，MDC + Shiki 双主题）|
-|脚本语言|[TypeScript](https://www.typescriptlang.org/)|
-|样式库|[Vuetify 4](https://vuetifyjs.com/zh-Hans/)|
-|CSS 预处理器|[Sass](https://sass-lang.com/)（接入 Vuetify Sass 变量机制）|
-|图标|[@nuxt/icon](https://nuxt.com/modules/icon)（Material Design Icons + Simple Icons，构建期内联 SVG）|
+
+| 项           | 选型                                                                                                                                        |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| 框架         | [Nuxt 4.7](https://nuxt.com/)（Nitro 预渲染 + SSG，`future.compatibilityVersion: 5` 预览 Nuxt 5 行为，`nitro.prerender.failOnError: true`） |
+| 内容层       | [@nuxt/content v3](https://content.nuxt.com/)（Markdown 内容库，MDC + Shiki 双主题）                                                        |
+| 脚本语言     | [TypeScript](https://www.typescriptlang.org/)                                                                                               |
+| 样式库       | [Vuetify 4](https://vuetifyjs.com/zh-Hans/)                                                                                                 |
+| CSS 预处理器 | [Sass](https://sass-lang.com/)（接入 Vuetify Sass 变量机制）                                                                                |
+| 图标         | [@nuxt/icon](https://nuxt.com/modules/icon)（Material Design Icons + Simple Icons，构建期内联 SVG）                                         |
 
 ## 数据文件
 
@@ -73,15 +74,6 @@
 - Cascadia Code 由 `@fontsource/cascadia-code` 提供，在 `main.css` 里 `@import` 400 / 700 两档，交给 Vite 打包（产物是 `_nuxt/` 下的 hash 文件）。
 
 图标使用 @nuxt/icon 的 Iconify（Material Design Icons + Simple Icons），图标集合以 `@iconify-json/*` 本地安装，**构建期直接内联为 SVG**，运行时不请求 Iconify API。动态 `:name` 绑定的图标需登记进 `nuxt.config.ts` 的 `icon.clientBundle.icons`。
-
-## public/ 约定
-
-`public/` 只放**原样发给浏览器、不需要加工的资源**（图片、favicon、`_headers`）。不要在 `public/` 下新增 JS / CSS 再通过 `app.head` 注入来做功能增强——注入层绕开 SPA 路由与组件树，也不受类型检查与 lint 覆盖；交互写 Vue 组件 / composable，样式写 `app/assets/styles/` 或组件 `<style scoped>`。
-
-两处例外：
-
-- **`giscus/`**：`{light,dark}.css` 是评论 iframe 跨源拉取的第三方皮肤，必须是独立可访问的 URL；`public/_headers` 为它补 `Access-Control-Allow-Origin: *`，否则评论会退回默认皮肤。
-- **`_support/`**：`detect-browser-version.js` + `index.htm` 是给旧浏览器的**迁移提醒页**。检测脚本必须以外置 `<script src="/_support/detect-browser-version.js">` 在首帧执行，所以刻意不进主构建链、也不能被 SPA 接管。`index.htm` 是独立静态页，**不属于本站任何路由**，不进 `buildRoutes()` 与 sitemap。
 
 ## 部署方式
 
