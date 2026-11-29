@@ -85,17 +85,15 @@ usePageSeo(
       </h2>
       <div class="tips-grid reveal-item">
         <VCard v-for="tip in HOME_TIPS" :key="tip.title" variant="outlined" class="tip-card">
-          <VCardText class="d-flex align-start gap-3 pa-4">
-            <VAvatar color="primary" variant="tonal" density="compact" class="flex-shrink-0">
-              <Icon :name="tip.icon" size="22" aria-hidden="true" />
-            </VAvatar>
-            <div>
-              <h3 class="text-subtitle-1 font-weight-bold">{{ tip.title }}</h3>
-              <p class="text-body-2 text-medium-emphasis mb-0 mt-1">
-                {{ tip.description }}
-              </p>
+          <div class="tip-card__inner">
+            <div class="tip-card__icon">
+              <Icon :name="tip.icon" size="28" aria-hidden="true" />
             </div>
-          </VCardText>
+            <div class="tip-card__body">
+              <h3 class="tip-card__title">{{ tip.title }}</h3>
+              <p class="tip-card__desc">{{ tip.description }}</p>
+            </div>
+          </div>
         </VCard>
       </div>
     </section>
@@ -196,6 +194,37 @@ usePageSeo(
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
   gap: $card-gap;
+}
+// 与 link-card 保持一致的版式：48px 图标框 + 标题 + 描述。
+.tip-card__inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+}
+.tip-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 48px;
+  height: 48px;
+  color: rgb(var(--v-theme-primary));
+  background: rgba(var(--v-theme-primary), 0.1);
+  border-radius: $radius-sm;
+}
+.tip-card__body {
+  min-width: 0;
+}
+.tip-card__title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: rgb(var(--v-theme-on-surface));
+}
+.tip-card__desc {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: rgba(var(--v-theme-on-surface), 0.65);
 }
 @media (max-width: $breakpoint-lg) {
   .home-top__grid {
