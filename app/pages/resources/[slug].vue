@@ -124,10 +124,6 @@ usePageSeo(
 .post-meta .tag {
   height: 22px;
   font-size: 0.78rem;
-
-  :deep(.v-chip__content) {
-    padding: 0 8px;
-  }
 }
 .post-tags {
   display: flex;
