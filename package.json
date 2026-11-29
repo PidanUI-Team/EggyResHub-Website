@@ -34,6 +34,8 @@
     "@iconify-json/mdi": "^1.2.3",
     "@iconify-json/simple-icons": "^1.2.104",
     "@nuxt/devtools": "4.2.2",
+    "@vitejs/devtools-oxc": "^0.8.3",
+    "@vitejs/devtools-vite": "^0.8.3",
     "@vitejs/devtools-vitest": "^0.8.3",
     "@vitest/ui": "^5.1.2",
     "harmonyos-sans-sc-webfont-splitted": "^1.1.0",
