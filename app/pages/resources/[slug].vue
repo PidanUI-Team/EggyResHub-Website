@@ -25,6 +25,11 @@ const displayDate = computed(() => formatDisplayDate(meta.value.date));
 const categories = computed(() => toArray(meta.value.categories));
 const tags = computed(() => toArray(meta.value.tags));
 
+// 当前文章所属文件夹（分类页三层结构的第一层），由资源列表推导。
+const folder = computed(() => posts.value.find((post) => post.path === route.path)?.folder ?? '');
+// 分类链接须指向三层路径 /categories/<folder>/<category>，不能是旧的二级路径。
+const categoryPath = (name: string) => `/categories/${folder.value}/${encodeURIComponent(name)}`;
+
 // 上下篇（按列表顺序）
 const index = computed(() => posts.value.findIndex((post) => post.path === route.path));
 const prev = computed(() => (index.value > 0 ? posts.value[index.value - 1] : undefined));
@@ -49,14 +54,18 @@ usePageSeo(
           <Icon name="mdi:calendar-blank" size="14" aria-hidden="true" />
           {{ displayDate }}
         </span>
-        <NuxtLink
+        <VChip
           v-for="cat in categories"
           :key="cat"
-          :to="`/categories/${encodeURIComponent(cat)}`"
+          :to="categoryPath(cat)"
+          link
+          ripple
+          variant="outlined"
+          color="primary"
           class="tag"
         >
           {{ cat }}
-        </NuxtLink>
+        </VChip>
       </div>
       <div v-if="tags.length" class="post-tags">
         <NuxtLink
@@ -76,13 +85,13 @@ usePageSeo(
 
     <nav class="post-nav reveal-item">
       <NuxtLink v-if="prev" :to="prev.path" class="post-nav__item">
-        <Icon name="mdi:chevron-left" size="18" aria-hidden="true" />
+        <Icon name="mdi:arrow-left" size="18" aria-hidden="true" />
         <span>{{ prev.title }}</span>
       </NuxtLink>
       <span v-else />
       <NuxtLink v-if="next" :to="next.path" class="post-nav__item post-nav__item--next">
         <span>{{ next.title }}</span>
-        <Icon name="mdi:chevron-right" size="18" aria-hidden="true" />
+        <Icon name="mdi:arrow-right" size="18" aria-hidden="true" />
       </NuxtLink>
     </nav>
 
@@ -113,12 +122,12 @@ usePageSeo(
   }
 }
 .post-meta .tag {
-  padding: 2px 10px;
+  height: 22px;
   font-size: 0.78rem;
-  text-decoration: none;
-  color: rgb(var(--v-theme-primary));
-  background: rgba(var(--v-theme-primary), 0.12);
-  border-radius: 999px;
+
+  :deep(.v-chip__content) {
+    padding: 0 8px;
+  }
 }
 .post-tags {
   display: flex;
