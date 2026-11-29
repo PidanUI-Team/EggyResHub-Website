@@ -16,5 +16,5 @@ export const MAIN_NAV: NavItem[] = [
   { label: '资源标签', to: '/tags', icon: 'mdi:tag-multiple' },
   { label: '友情链接', to: '/links', icon: 'mdi:link-variant' },
   { label: '社区推广', to: '/community', icon: 'mdi:account-group' },
-  { label: '设置', to: '/settings', icon: 'mdi:settings' },
+  { label: '站点设置', to: '/settings', icon: 'mdi:settings' },
 ];

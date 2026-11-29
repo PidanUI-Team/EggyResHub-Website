@@ -34,6 +34,8 @@
     "@iconify-json/mdi": "^1.2.3",
     "@iconify-json/simple-icons": "^1.2.104",
     "@nuxt/devtools": "4.2.2",
+    "@vitejs/devtools-vitest": "^0.8.3",
+    "@vitest/ui": "^5.1.2",
     "harmonyos-sans-sc-webfont-splitted": "^1.1.0",
     "oxlint": "^1.95.0",
     "prettier": "^3.9.10",
@@ -41,7 +43,9 @@
     "remark-math": "^6.0.0",
     "sass": "^1.108.2",
     "typescript": "7.0.2",
+    "typescript-eslint": "^8.72.1",
     "vite-plugin-vuetify": "^2.1.0",
+    "vitest": "^5.1.2",
     "vuetify-nuxt-module": "1.0.0-rc.6",
     "wrangler": "^4.158.0"
   }

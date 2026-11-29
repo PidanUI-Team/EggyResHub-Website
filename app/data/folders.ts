@@ -14,6 +14,11 @@ export const FOLDER_META: Record<string, FolderMeta> = {
     icon: 'mdi:palette-outline',
     description: '经过美化魔改的系统镜像，以及桌面美化工具。',
   },
+  'map-creator-tools': {
+    label: '工坊创作者工具',
+    icon: 'mdi:tools',
+    description: '供《蛋仔派对》乐园地图创作者使用的工具。',
+  },
 };
 
 /** 文件夹展示名（未登记的目录回退为原名） */

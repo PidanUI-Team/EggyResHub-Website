@@ -5,16 +5,16 @@ import type { LinkItem } from '#shared/types/resource';
 // 后续按本站实际合作站点调整，只改数据文件、不动版式。
 export const FRIEND_LINKS: LinkItem[] = [
   {
-    title: 'PidanUI 上线了官网',
-    description: '蛋仔风格桌面美化项目的官方站点。',
-    href: 'https://eggyui.mysxl.cn',
-    icon: 'mdi:web',
+    title: 'PidanUI 官网',
+    description: 'PidanUI 蛋仔风格桌面美化项目的官方站点',
+    href: 'https://pidanui.eggycore.top',
+    icon: 'mdi:palette',
   },
   {
-    title: 'OpenPidanUI 官网',
-    description: '开源的蛋仔风格 UI 组件项目官网。',
-    href: 'https://open.pidanui.eggycore.top',
-    icon: 'mdi:github',
+    title: 'EggyHub',
+    description: '由水杨酸酸开发的蛋码非官方社区网站',
+    href: 'https://eggyhub.top',
+    icon: 'mdi:tools',
   },
   {
     title: 'EggyUI / PidanUI 文档站',
