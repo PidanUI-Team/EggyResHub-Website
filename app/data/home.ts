@@ -32,7 +32,8 @@ export const HOME_TIPS: Tip[] = [
   {
     icon: 'mdi:transit-connection-variant',
     title: '传送门用来干扰对手走位',
-    description: '一个门放在脚下，另一个丢向对手落点，对手踩中就会被传送回来，用来制裁追击你的敌人。',
+    description:
+      '一个门放在脚下，另一个丢向对手落点，对手踩中就会被传送回来，用来制裁追击你的敌人。',
   },
   {
     icon: 'mdi:shield-outline',
@@ -42,7 +43,8 @@ export const HOME_TIPS: Tip[] = [
   {
     icon: 'mdi:timer-outline',
     title: '记住道具箱刷新时间',
-    description: '生存模式道具箱存在固定刷新节奏，掐时间蹲守刷新点，可以优先抢夺冰冻、烟雾弹这类强势道具。',
+    description:
+      '生存模式道具箱存在固定刷新节奏，掐时间蹲守刷新点，可以优先抢夺冰冻、烟雾弹这类强势道具。',
   },
   {
     icon: 'mdi:map-marker-path',

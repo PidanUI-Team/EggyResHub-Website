@@ -62,6 +62,7 @@ pnpm format:check        # 只检查不写入（CI 用）
 - 中文分类 / 标签名传给 `prerender:routes` 用**原始 UTF-8**，不要预先编码；拼链接时才 `encodeURIComponent`。
 - 站内链接一律 `<NuxtLink :to>`，严禁裸 `<a href>` 指向站内路由；站外链接 `target="_blank" rel="noopener noreferrer"`（正文由 `rehype-external-links.ts` 构建期处理）。
 - **站内路由一律不带尾斜杠**（`/resources`、`/categories`、`/tags`、`/categories/<folder>/<category>`）；页内分页链接由 `ResourceListView.pageHref()` 统一生成。带尾斜杠会退化成整页跳转，破坏页面过渡。
+- 分类三层的目录看起来是嵌套（`categories/[folder]/[category]/`），但 `nuxt.config.ts` 的 `pages:extend` hook 会把 children 递归提升为**三个平级独立路由**（path 不变）。**不要删掉这个 hook，也不要在分类页里加回 `<NuxtPage>` / 手动 `<Transition>`**：平级后 app 级 `pageTransition` 才会接管层间动画，父子嵌套或页内 Transition 都会让第二↔三层切换没有过渡。
 - 每个实质页面都要用 `usePageSeo(标题, 描述)` 写 title / description / OG；分页标题用 `withPageSuffix()` 追加「· 第 N 页」。`app.vue` 的全局 `titleTemplate` 补「· 蛋仔资源站」后缀，已含品牌名的不重复追加（`shared/utils/title.ts`）。
 - 内容 frontmatter：`title / date / categories / tags / description / stickypost / cover`；字段类型在 `content.config.ts` 用 zod 声明，**新增字段先改 schema**。
 - `date` 按字符串接收，须经 `shared/utils/date.ts` 的 UTC 解析，避免构建机时区漂移。

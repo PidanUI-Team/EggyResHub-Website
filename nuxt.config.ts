@@ -228,6 +228,25 @@ try {
   },
 
   hooks: {
+    // 把分类页的嵌套路由拍平成独立路由：
+    // 文件目录让 [folder].vue 成为 [category].vue 的父路由，切第二层↔第三层时
+    // 顶层路由组件不变，app.vue 的全局 pageTransition 不会触发。
+    // 这里把 children 递归提升到顶层并把相对 path 拼成完整路径，访问 URL 不变。
+    'pages:extend'(pages) {
+      const folderPage = pages.find((page) => page.name === 'categories-folder');
+      if (!folderPage?.children?.length) return;
+
+      const lift = (parent: (typeof pages)[number]): void => {
+        const children = parent.children ?? [];
+        parent.children = [];
+        for (const child of children) {
+          child.path = `${parent.path}/${child.path}`.replace(/\/{2,}/g, '/');
+          pages.push(child);
+          lift(child);
+        }
+      };
+      lift(folderPage);
+    },
     // 唯一的路由枚举入口：内容库就绪之后、预渲染之前
     'prerender:routes'(ctx) {
       for (const route of buildRoutes()) ctx.routes.add(route);
