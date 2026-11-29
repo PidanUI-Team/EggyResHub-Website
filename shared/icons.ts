@@ -46,6 +46,7 @@ export const SVG_MODE_ICONS: string[] = [
   'mdi:rss',
   'mdi:information-outline',
   'mdi:bullhorn-outline',
+  'mdi:settings',
   'mdi:run-fast',
   'mdi:jump',
   'mdi:sword',

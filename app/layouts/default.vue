@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // ============================================================
 // 全站外壳：吸顶顶栏 + 宽侧边栏 + 主内容。
-// - 顶栏最左：菜单按钮 + 站点标题；最右：三态主题 + 搜索栏 + 关于
+// - 顶栏最左：菜单按钮 + 站点标题；最右：三态主题 + 搜索栏
 // - 侧栏承载导航，顶栏菜单按钮全局收起（桌面端默认展开）
 // - 保持 Vuetify 默认行为，不做移动端抽屉手势等增强 Hook
 // - layout 渲染前先拉一次全站资源数据，供各页与侧栏共用
@@ -13,13 +13,20 @@ import { MAIN_NAV } from '~/data/nav';
 import { fetchResources } from '~/composables/useResources';
 import { sidebarOpen, toggleSidebar, closeSidebarOnMobile } from '~/composables/useSidebar';
 import { useSiteTheme } from '~/composables/useSiteTheme';
+import { useTopbarAccent } from '~/composables/useTopbarAccent';
 import { openSearchDialog } from '~/composables/useSearch';
 
 // 渲染前填充数据（写进 useState，随 payload 序列化）
 await fetchResources();
 
-const aboutRef = ref<InstanceType<typeof AboutDialog> | null>(null);
-const { resolvedDark, cycle } = useSiteTheme();
+const { resolvedDark } = useSiteTheme();
+const { accent } = useTopbarAccent();
+// SSR 首帧按 surface 渲染，挂载后读到的开关值才生效，避免 hydration 不一致。
+const mounted = ref(false);
+onMounted(() => {
+  mounted.value = true;
+});
+const topbarColor = computed(() => (mounted.value && accent.value ? 'primary' : 'surface'));
 
 // 把三态主题的判断结果同步给 Vuetify 运行时主题（组件颜色）
 const vTheme = useTheme();
@@ -48,7 +55,13 @@ onMounted(() => window.addEventListener('keydown', onKeydown));
 <template>
   <VApp>
     <!-- 顶栏 -->
-    <VAppBar flat :height="64" class="app-topbar" color="surface">
+    <VAppBar
+      flat
+      :height="64"
+      :color="topbarColor"
+      class="app-topbar"
+      :class="{ 'app-topbar--accent': topbarColor === 'primary' }"
+    >
       <VBtn
         icon
         variant="text"
@@ -83,18 +96,6 @@ onMounted(() => window.addEventListener('keydown', onKeydown));
       <a class="app-topbar__search-fallback" href="/search/" aria-label="打开搜索页">搜索</a>
 
       <ThemeToggle />
-
-      <VBtn
-        variant="text"
-        density="comfortable"
-        class="app-topbar__btn"
-        aria-label="关于本站"
-        title="关于本站"
-        @click="aboutRef?.open()"
-      >
-        <Icon name="mdi:information-outline" size="20" aria-hidden="true" />
-        <span class="app-topbar__about-text">关于</span>
-      </VBtn>
     </VAppBar>
 
     <!-- 左侧边栏（宽侧边栏，全局可收起） -->
@@ -133,9 +134,8 @@ onMounted(() => window.addEventListener('keydown', onKeydown));
     <!-- 右下角返回顶部（滚动超过阈值才出现） -->
     <BackToTop />
 
-    <!-- 全局对话框 -->
+    <!-- 全局对话框（关于对话框已移到 /settings 页面内） -->
     <SearchDialog />
-    <AboutDialog ref="aboutRef" />
   </VApp>
 </template>
 
@@ -235,10 +235,31 @@ html.dark .app-topbar__btn {
   }
 }
 
+// 顶栏主题色：VAppBar 的 color="primary" 自动切 toolbar 文本为 on-primary，
+// 但 brand 与搜索框显式写了 surface 系颜色，这里一并覆盖，保证对比度。
+.app-topbar--accent {
+  .app-topbar__brand {
+    color: rgb(var(--v-theme-on-primary));
+  }
+  .app-topbar__search {
+    color: rgba(var(--v-theme-on-primary), 0.85);
+    background: rgba(var(--v-theme-on-primary), 0.12);
+    border-color: rgba(var(--v-theme-on-primary), 0.3);
+
+    &:hover {
+      border-color: rgb(var(--v-theme-on-primary));
+    }
+  }
+  .app-topbar__kbd {
+    color: rgb(var(--v-theme-on-primary));
+    background: rgba(var(--v-theme-on-primary), 0.12);
+    border-color: rgba(var(--v-theme-on-primary), 0.3);
+  }
+}
+
 @media (max-width: $breakpoint-lg) {
   .app-topbar__search-text,
-  .app-topbar__kbd,
-  .app-topbar__about-text {
+  .app-topbar__kbd {
     display: none;
   }
   .app-topbar__search {
