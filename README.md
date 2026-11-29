@@ -6,7 +6,7 @@
 [![Nuxt](https://img.shields.io/badge/Nuxt-4.7.0-00DC82?logo=Nuxt&logoColor=white)](https://nuxt.com/)
 [![Vuetify](https://img.shields.io/badge/Vuetify-4.3.4-1867C0?logo=Vuetify&logoColor=white)](https://vuetifyjs.com/zh-Hans/)
 [![Vue](https://img.shields.io/badge/Vue-3.5.46-4FC08D?logo=Vue.js&logoColor=white)](https://cn.vuejs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-6.0.2-3178C6?logo=TypeScript&logoColor=white)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0.2-3178C6?logo=TypeScript&logoColor=white)](https://www.typescriptlang.org/)
 [![Sass](https://img.shields.io/badge/Sass-1.108.2-CC6699?logo=sass&logoColor=white)](https://sass-lang.com/)
 ![License](https://img.shields.io/badge/License-AGPL--3.0-orange)
 
@@ -40,7 +40,7 @@
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | 框架         | [Nuxt 4.7](https://nuxt.com/)（Nitro 预渲染 + SSG，`future.compatibilityVersion: 5` 预览 Nuxt 5 行为，`nitro.prerender.failOnError: true`） |
 | 内容层       | [@nuxt/content v3](https://content.nuxt.com/)（Markdown 内容库，MDC + Shiki 双主题）                                                        |
-| 脚本语言     | [TypeScript](https://www.typescriptlang.org/)                                                                                               |
+| 脚本语言     | [TypeScript 7](https://www.typescriptlang.org/)（正式版 7.0，客户端路由 [Vue Router 5](https://router.vuejs.org/)）                          |
 | 样式库       | [Vuetify 4](https://vuetifyjs.com/zh-Hans/)                                                                                                 |
 | CSS 预处理器 | [Sass](https://sass-lang.com/)（接入 Vuetify Sass 变量机制）                                                                                |
 | 图标         | [@nuxt/icon](https://nuxt.com/modules/icon)（Material Design Icons + Simple Icons，构建期内联 SVG）                                         |

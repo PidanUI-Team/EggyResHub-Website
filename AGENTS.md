@@ -4,14 +4,14 @@
 
 ## 项目概况
 
-| 项       | 值                                                                                                           |
-| -------- | ------------------------------------------------------------------------------------------------------------ |
-| 定位     | 蛋仔相关资源的集中展示与检索站点，纯静态（SSG），assets-only Worker 部署于 Cloudflare Workers                |
-| 计划地址 | https://eggyreshub.skystarlight.top                                                                          |
-| 技术栈   | Nuxt 4.7.0（SSG，`future.compatibilityVersion: 5`）+ @nuxt/content + Vuetify 4.3.4 + TypeScript 6.0.2 + Sass |
-| 包管理   | pnpm（`packageManager` 锁定），CI 用 `pnpm install --frozen-lockfile`                                        |
-| 发布流程 | Cloudflare Workers Builds 连接 Git 仓库，main 推送自动构建部署；CI 只校验不部署                              |
-| 许可证   | AGPL-3.0（见 LICENSE）                                                                                       |
+| 项       | 值                                                                                                                                    |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| 定位     | 蛋仔相关资源的集中展示与检索站点，纯静态（SSG），assets-only Worker 部署于 Cloudflare Workers                                         |
+| 计划地址 | https://eggyreshub.skystarlight.top                                                                                                   |
+| 技术栈   | Nuxt 4.7.0（SSG，`future.compatibilityVersion: 5`）+ @nuxt/content 3 + Vuetify 4.3.4 + Vue 3.5 / Vue Router 5 + TypeScript 7.0 + Sass |
+| 包管理   | pnpm（`packageManager` 锁定），CI 用 `pnpm install --frozen-lockfile`                                                                 |
+| 发布流程 | Cloudflare Workers Builds 连接 Git 仓库，main 推送自动构建部署；CI 只校验不部署                                                       |
+| 许可证   | AGPL-3.0（见 LICENSE）                                                                                                                |
 
 ## 常用命令
 
@@ -29,6 +29,8 @@ pnpm format:check        # 只检查不写入（CI 用）
 
 - 构建必须零错误。`nitro.prerender.failOnError: true`，任何路由 404 都会让构建失败。
 - `verify-output.mjs` 会逐条对账 `buildRoutes()` 是否都有产物，抓「该枚举却漏了」的页面。
+- **不要把 `nitro` 加进依赖**：Nuxt 4.7 自带 `nitropack@2.x`（Nitro v2），另装 `nitro@3 RC` 会激活 `@nuxt/nitro-v3-server` 兼容层，报 `NUXT_B9001`（externals 被忽略）/ `NUXT_B9003`（v2 兼容层）并使 route-rules 虚拟模块构建失败。Nitro v3 相关升级等 Nuxt 正式支持后再做。
+- 构建日志里的 `PLUGIN_TIMINGS`（rolldown 性能提示）与 `cache-driver.mjs ... external`（nitro-server 内部解析提示）不影响产物，无需处理。
 
 ## 硬性规则
 
@@ -53,7 +55,8 @@ pnpm format:check        # 只检查不写入（CI 用）
 - **语句一律带分号**（Prettier `semi: true`），不采用无分号风格。
 - 排版交 Prettier，oxlint 只管「可能出错的地方」；职责重叠规则由 `.oxlintrc.json` 关掉。
 - `content/` 与 `public/` 不进 Prettier（MDC / 公式 / 中文长句经不起换行重排）。
-- TypeScript 是别名安装的（`@typescript/typescript6`）：lint 工具链暂不兼容 TS 7，**升级 TS 7 前先确认 lint 工具已支持**。
+- TypeScript 已升级到正式版 7.0（`typescript@7.0.2`），不再用 `@typescript/typescript6` 别名；oxlint / tsc 已验证兼容。
+- `@nuxt/icon@2.6.3` 通过 pnpm patch（`patches/`，配置在 `pnpm-workspace.yaml` 的 `patchedDependencies`）把弃用的 `addCustomTab` 换成 `onDevtoolsReady`，以消除构建的 NDT_DEP_0005 警告；**升级 @nuxt/icon 后要检查 patch 是否仍适用**。
 - 注释风格：中文、`// ====` 分节横幅，只解释「为什么」，不复述代码。
 
 ### 路由与内容
