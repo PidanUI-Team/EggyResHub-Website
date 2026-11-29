@@ -17,6 +17,12 @@ export const FRIEND_LINKS: LinkItem[] = [
     icon: 'mdi:tools',
   },
   {
+    title: '蛋仔资源站（WordPress旧站）',
+    description: '蛋仔资源站的旧站点',
+    href: 'https://eggyreshub.wordpress.com',
+    icon: 'mdi:web',
+  },
+  {
     title: 'EggyUI / PidanUI 文档站',
     description: '项目使用文档与常见问题汇总。',
     href: 'https://eggyuidocs.wordpress.com',

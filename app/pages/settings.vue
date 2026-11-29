@@ -111,7 +111,12 @@ const aboutRef = ref<InstanceType<typeof AboutDialog> | null>(null);
             <p class="setting-row__title">网站源代码</p>
             <p class="setting-row__hint">查看本网站的源代码仓库</p>
           </div>
-          <VBtn variant="outlined" color="primary" href="https://github.com/PidanUI-Team/EggyResHub-Website" target="_blank">
+          <VBtn
+            variant="outlined"
+            color="primary"
+            href="https://github.com/PidanUI-Team/EggyResHub-Website"
+            target="_blank"
+          >
             <Icon name="mdi:github" size="18" class="mr-1" aria-hidden="true" />
             查看
           </VBtn>

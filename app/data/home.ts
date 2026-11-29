@@ -1,6 +1,9 @@
 import type { Tip } from '#shared/types/resource';
 
-export const ANNOUNCEMENTS: string[] = ['2026/11/28：本站完成架构迭代，正式焕新，欢迎大家访问。'];
+export const ANNOUNCEMENTS: string[] = [
+  '2026/11/30：本站完成架构升级，正式焕新，欢迎大家访问。',
+  'WordPress上的旧站还会作为备用站继续开放。',
+];
 
 // 首页「蛋仔小技巧」列表内容。
 export const HOME_TIPS: Tip[] = [
