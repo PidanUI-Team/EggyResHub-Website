@@ -38,6 +38,7 @@ export const SVG_MODE_ICONS: string[] = [
   'mdi:lightbulb-outline',
   'mdi:palette-outline',
   'mdi:tools',
+  'mdi:blog-outline',
   'mdi:image-outline',
   'mdi:content-copy',
   'mdi:check',
@@ -63,4 +64,5 @@ export const SVG_MODE_ICONS: string[] = [
   'simple-icons:bilibili',
   'simple-icons:tencentqq',
   'simple-icons:windows',
+  'simple-icons:wordpress',
 ] as const;

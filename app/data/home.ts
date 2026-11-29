@@ -2,6 +2,7 @@ import type { Tip } from '#shared/types/resource';
 
 export const ANNOUNCEMENTS: string[] = [
   '2026/11/30：本站完成架构升级，正式焕新，欢迎大家访问。',
+  '新站基于Nuxt 4 + Vuetify 4 + TypeScript + Sass构建，终于不用博客主题了（）',
   'WordPress上的旧站还会作为备用站继续开放。',
 ];
 
