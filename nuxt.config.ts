@@ -122,7 +122,7 @@ export default defineNuxtConfig({
         { name: 'description', content: `${SITE.brand} - ${SITE.tagline}` },
       ],
       link: [
-        { rel: 'icon', type: 'image/png', href: '/images/favicon.png' },
+        { rel: 'icon', type: 'image/x-icon', href: '/images/favicon.ico' },
         // 界面字体（自包含）：生产由 sync-fonts.mjs 生成 harmonyos.css；
         // 开发由下面的 nitro.publicAssets 直接挂 npm 包目录。仓库不保留字体文件，也不走 CDN。
         ...FONT_LINKS,
