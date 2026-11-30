@@ -2,7 +2,7 @@
 title: Eggitor
 date: 2026-05-30 17:29:00
 categories: [地图编辑器]
-tags: [地图编辑器]
+tags: [官方工具]
 description: Eggitor是《蛋仔派对》官方推出的PC端地图编辑器，具有可视化编程“蛋码”、预设编辑、多窗口专业界面等功能，同时支持跨平台同步地图，并可从《蛋仔派对》官网下载安装使用。
 stickypost: true
 cover: https://img.remit.ee/i/CnGBKI2EzIj4
