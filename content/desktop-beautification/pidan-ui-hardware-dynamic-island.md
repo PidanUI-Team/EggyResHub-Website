@@ -2,7 +2,7 @@
 title: Pidan UI硬件监控灵动岛
 date: 2026-12-06 16:30:00
 categories: [美化工具]
-tags: [桌面美化, 美化工具]
+tags: [美化工具, 开源工具]
 description: Pidan UI硬件监控灵动岛是一款基于.NET 10与WPF开发的蛋仔风Windows桌面硬件监控工具，可在顶部胶囊中显示CPU、内存、GPU、磁盘与网速等状态。
 stickypost: true
 cover: https://img.remit.ee/i/KRmcjwYqiJgf
@@ -26,7 +26,8 @@ Pidan UI硬件监控灵动岛是一款由[Pidan UI团队](https://github.com/Pid
 
 ## 下载
 
-- [GitHub Release](https://github.com/PidanUI-Team/PidanUI-Hardware-Dynamic-Island-DotNet/releases/tag/v1.0)
+- [GitHub Releases](https://github.com/PidanUI-Team/PidanUI-Hardware-Dynamic-Island-DotNet/releases)
+- [AtomGit Releases](https://gitcode.com/PidanUI-Team/PidanUI-Hardware-Dynamic-Island-DotNet/releases)
 - [安装程序（蓝奏云）](https://eggyui.lanzoue.com/b00ybmfbqb)（提取密码：6wx5）
 
 ## 社区

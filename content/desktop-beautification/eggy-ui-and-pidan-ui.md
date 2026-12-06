@@ -2,7 +2,7 @@
 title: Eggy UI & Pidan UI
 date: 2026-05-16 14:48:00
 categories: [系统镜像, 美化工具]
-tags: [系统镜像, 桌面美化, 美化工具]
+tags: [系统镜像, 美化工具]
 description: Eggy UI是一个由BSOD-MEMZ及其团队开发的蛋仔风Windows美化包，可以在Windows桌面上实现蛋仔派对风格的桌面美化效果。
 stickypost: true
 cover: https://img.remit.ee/i/I3PwI8fU1dJ9
