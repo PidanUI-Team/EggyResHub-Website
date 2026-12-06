@@ -3,7 +3,7 @@ title: Eggy-Elin System
 date: 2026-05-30 08:23:00
 categories: [系统镜像]
 tags: [系统镜像]
-description: Eggy-Elin System 是由制作的一款蛋仔风 Windows 魔改系统。
+description: Eggy-Elin System 是由 Eggy-Elin 制作的一款蛋仔风 Windows 魔改系统。
 stickypost: false
 cover: https://img.remit.ee/i/LNY3J89VvkIn
 ---
