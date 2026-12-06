@@ -8,11 +8,47 @@ import { useSiteTheme, type ThemeMode } from '~/composables/useSiteTheme';
 import { setTopbarAccent, useTopbarAccent } from '~/composables/useTopbarAccent';
 import { setThemeColor, useThemeColor } from '~/composables/useThemeColor';
 
-usePageSeo('站点设置', '调整蛋仔资源站的主题色、顶栏外观、深色模式与站点信息。');
+usePageSeo('站点设置', '调整蛋仔资源站的外观、恢复默认设置、清除缓存与查看站点信息。');
 
 const { mode, setMode } = useSiteTheme();
 const { accent } = useTopbarAccent();
 const { currentKey } = useThemeColor();
+const notice = ref('');
+const noticeColor = ref<'success' | 'error'>('success');
+const noticeVisible = ref(false);
+
+function showNotice(message: string, color: 'success' | 'error' = 'success'): void {
+  notice.value = message;
+  noticeColor.value = color;
+  noticeVisible.value = true;
+}
+
+function restoreDefaults(): void {
+  setMode('auto');
+  setTopbarAccent(false);
+  setThemeColor(DEFAULT_THEME_COLOR);
+  showNotice('已恢复默认设置');
+}
+
+async function clearSiteCache(): Promise<void> {
+  try {
+    if (!('caches' in window)) {
+      throw new Error('当前浏览器不支持 Cache Storage');
+    }
+
+    const cacheNames = await window.caches.keys();
+    const deleted = await Promise.all(cacheNames.map((name) => window.caches.delete(name)));
+    const failedCount = deleted.filter((success) => !success).length;
+    if (failedCount > 0) {
+      throw new Error(`${failedCount} 项缓存未能删除`);
+    }
+
+    showNotice(`已清除 ${deleted.filter(Boolean).length} 项站点缓存`);
+  } catch (error) {
+    console.error('清除站点缓存失败', error);
+    showNotice('清除站点缓存失败，请稍后重试', 'error');
+  }
+}
 
 // SSR 首帧按默认渲染，挂载后再显示真实值，避免 hydration 不一致。
 const mounted = ref(false);
@@ -97,6 +133,30 @@ const aboutRef = ref<InstanceType<typeof AboutDialog> | null>(null);
 
         <div class="setting-row">
           <div class="setting-row__text">
+            <p class="setting-row__title">恢复默认设置</p>
+            <p class="setting-row__hint">将主题色、顶栏外观和深色模式恢复为默认值</p>
+          </div>
+          <VBtn variant="outlined" color="primary" :disabled="!mounted" @click="restoreDefaults">
+            <Icon name="mdi:restore" size="18" class="mr-1" aria-hidden="true" />
+            恢复默认
+          </VBtn>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-row__text">
+            <p class="setting-row__title">清除站点缓存</p>
+            <p class="setting-row__hint">
+              删除本站 Cache Storage 缓存；浏览器 HTTP 缓存不受网页控制
+            </p>
+          </div>
+          <VBtn variant="outlined" color="primary" :disabled="!mounted" @click="clearSiteCache">
+            <Icon name="mdi:cached" size="18" class="mr-1" aria-hidden="true" />
+            清除缓存
+          </VBtn>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-row__text">
             <p class="setting-row__title">关于本站</p>
             <p class="setting-row__hint">查看站点简介、技术栈与版权声明</p>
           </div>
@@ -123,6 +183,10 @@ const aboutRef = ref<InstanceType<typeof AboutDialog> | null>(null);
         </div>
       </VCardText>
     </VCard>
+
+    <VSnackbar v-model="noticeVisible" :color="noticeColor" :timeout="4000">
+      {{ notice }}
+    </VSnackbar>
 
     <AboutDialog ref="aboutRef" />
   </div>

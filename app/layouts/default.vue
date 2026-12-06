@@ -12,7 +12,13 @@ import { SITE } from '#shared/site';
 import { findThemeColor } from '#shared/theme-colors';
 import { MAIN_NAV } from '~/data/nav';
 import { fetchResources } from '~/composables/useResources';
-import { sidebarOpen, toggleSidebar, closeSidebarOnMobile } from '~/composables/useSidebar';
+import {
+  sidebarOpen,
+  toggleSidebar,
+  closeSidebarOnMobile,
+  initializeSidebar,
+  SIDEBAR_MOBILE_BREAKPOINT,
+} from '~/composables/useSidebar';
 import { useSiteTheme } from '~/composables/useSiteTheme';
 import { useTopbarAccent } from '~/composables/useTopbarAccent';
 import { useThemeColor } from '~/composables/useThemeColor';
@@ -27,6 +33,7 @@ const { currentKey } = useThemeColor();
 // SSR 首帧按 surface 渲染，挂载后读到的开关值才生效，避免 hydration 不一致。
 const mounted = ref(false);
 onMounted(() => {
+  initializeSidebar();
   mounted.value = true;
 });
 const topbarColor = computed(() => (mounted.value && accent.value ? 'primary' : 'surface'));
@@ -69,7 +76,7 @@ onMounted(() => window.addEventListener('keydown', onKeydown));
 </script>
 
 <template>
-  <VApp>
+  <VApp data-allow-mismatch="class">
     <!-- 顶栏 -->
     <VAppBar
       flat
@@ -119,6 +126,7 @@ onMounted(() => window.addEventListener('keydown', onKeydown));
       v-model="sidebarOpen"
       :width="260"
       :permanent="false"
+      :mobile-breakpoint="SIDEBAR_MOBILE_BREAKPOINT"
       class="app-sidebar"
       color="surface"
     >

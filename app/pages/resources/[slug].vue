@@ -84,15 +84,36 @@ usePageSeo(
     </article>
 
     <nav class="post-nav reveal-item">
-      <NuxtLink v-if="prev" :to="prev.path" class="post-nav__item">
-        <Icon name="mdi:arrow-left" size="18" aria-hidden="true" />
-        <span>{{ prev.title }}</span>
-      </NuxtLink>
+      <VCard
+        v-if="prev"
+        :to="prev.path"
+        link
+        ripple
+        variant="outlined"
+        rounded="lg"
+        class="post-nav__card"
+      >
+        <div class="post-nav__card-inner">
+          <Icon name="mdi:arrow-left" size="18" aria-hidden="true" />
+          <span class="post-nav__title">{{ prev.title }}</span>
+        </div>
+      </VCard>
       <span v-else />
-      <NuxtLink v-if="next" :to="next.path" class="post-nav__item post-nav__item--next">
-        <span>{{ next.title }}</span>
-        <Icon name="mdi:arrow-right" size="18" aria-hidden="true" />
-      </NuxtLink>
+      <VCard
+        v-if="next"
+        :to="next.path"
+        link
+        ripple
+        variant="outlined"
+        rounded="lg"
+        class="post-nav__card"
+      >
+        <div class="post-nav__card-inner post-nav__card-inner--next">
+          <span class="post-nav__title">{{ next.title }}</span>
+          <Icon name="mdi:arrow-right" size="18" aria-hidden="true" />
+        </div>
+      </VCard>
+      <span v-else />
     </nav>
 
     <GiscusComments />
@@ -147,24 +168,40 @@ usePageSeo(
   padding-top: 20px;
   border-top: 1px solid rgba(var(--v-theme-on-surface), 0.12);
 }
-.post-nav__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.post-nav__card {
+  flex: 0 1 46%;
   max-width: 46%;
-  font-size: 0.88rem;
-  text-decoration: none;
   color: rgba(var(--v-theme-on-surface), 0.75);
-  &:hover {
-    color: rgb(var(--v-theme-primary));
-  }
-  span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
 }
-.post-nav__item--next {
+.post-nav__card-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 0.88rem;
+}
+.post-nav__card-inner--next {
+  justify-content: flex-end;
   text-align: right;
+}
+.post-nav__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .post-nav {
+    flex-direction: column;
+  }
+  .post-nav > span {
+    display: none;
+  }
+  .post-nav__card {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
 }
 </style>

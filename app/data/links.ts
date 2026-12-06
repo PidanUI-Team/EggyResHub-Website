@@ -23,10 +23,10 @@ export const FRIEND_LINKS: LinkItem[] = [
     icon: 'simple-icons:wordpress',
   },
   {
-    title: 'EggyUI / PidanUI 文档站',
-    description: '项目使用文档与常见问题汇总',
-    href: 'https://eggyuidocs.wordpress.com',
-    icon: 'mdi:text-box-outline',
+    title: '蛋仔派对官网',
+    description: '《蛋仔派对》官方网站',
+    href: 'https://party.163.com',
+    icon: 'mdi:gamepad-classic-outline',
   },
   {
     title: '晨溪部落格',

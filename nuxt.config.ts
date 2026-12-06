@@ -142,7 +142,8 @@ export default defineNuxtConfig({
         {
           innerHTML: `
 try {
-  const mode = localStorage.getItem("${THEME_STORAGE_KEY}") || "auto";
+  const storedMode = localStorage.getItem("${THEME_STORAGE_KEY}");
+  const mode = storedMode === "light" || storedMode === "dark" ? storedMode : "auto";
   const isDark = mode === "dark" ||
     (mode === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
   const root = document.documentElement;
@@ -151,9 +152,23 @@ try {
   root.classList.toggle("light", !isDark);
   root.classList.toggle("v-theme--dark", isDark);
   root.classList.toggle("v-theme--light", !isDark);
+  const applyAppTheme = () => {
+    const app = document.querySelector(".v-application");
+    if (!app) return false;
+    app.classList.toggle("v-theme--dark", isDark);
+    app.classList.toggle("v-theme--light", !isDark);
+    return true;
+  };
+  if (!applyAppTheme() && typeof MutationObserver !== "undefined") {
+    const observer = new MutationObserver(() => {
+      if (applyAppTheme()) observer.disconnect();
+    });
+    observer.observe(root, { childList: true, subtree: true });
+  }
 } catch {
   const root = document.documentElement;
   root.setAttribute("data-theme", "auto");
+  root.classList.remove("dark", "v-theme--dark");
   root.classList.add("light", "v-theme--light");
 }
 `,
