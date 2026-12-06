@@ -48,6 +48,7 @@ export const SVG_MODE_ICONS: string[] = [
   'mdi:information-outline',
   'mdi:bullhorn-outline',
   'mdi:settings',
+  'mdi:gamepad-classic-outline',
   'mdi:run-fast',
   'mdi:jump',
   'mdi:sword',

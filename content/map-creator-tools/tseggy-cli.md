@@ -3,18 +3,22 @@ title: TSEggy CLI
 date: 2026-12-06 18:00:00
 categories: [地图工具]
 tags: [地图工具, 开源工具]
-description: TSEggy CLI是一款面向《蛋仔派对》PC端地图编辑器的开源TypeScript转Lua工具，可用TypeScript编写地图脚本并转换为编辑器可运行的Lua 5.4代码。
-stickypost: true
+description: TSEggy CLI 是一款面向《蛋仔派对》PC 端地图编辑器的开源 TypeScript 转 Lua 工具，可用 TypeScript 编写地图脚本并转换为编辑器可运行的 Lua 5.4 代码。
+stickypost: false
 cover: https://img.remit.ee/i/ldgpprxNwFYJ
 ---
 
-TSEggy CLI是由 Salicylic（syss11）开发的开源 TypeScript → Lua 工具，面向《蛋仔派对》PC 端地图编辑器 Eggitor。项目基于 [TypeScriptToLua](https://github.com/TypeScriptToLua/TypeScriptToLua)，可用 TypeScript 的强类型、现代语法和 IDE 提示编写地图脚本，再转换为编辑器可运行的 Lua 5.4 代码。
+TSEggy CLI 是由水杨酸酸（别名 Salicylic、syss11）开发的开源 TypeScript → Lua 工具，面向《蛋仔派对》PC 端地图编辑器 Eggitor。项目基于 [TypeScriptToLua](https://github.com/TypeScriptToLua/TypeScriptToLua)，可用 TypeScript 的强类型、现代语法和 IDE 提示编写地图脚本，再转换为编辑器可运行的 Lua 5.4 代码。
 
-根据蛋仔编辑器的 [Lua 快速入门](https://u5-creator.s3.game.163.com/manual/pc_md/lua/lua_quickstart.html)，脚本可通过 `require("helper")` 加载模块；需要被蛋码调用的函数使用 EmmyLua 风格的 `---@export`、`---@desc`、`---@param`、`---@return` 注释标记；编辑器运行时还提供了 `GameAPI`、`LuaAPI`、`EVENT`、`math.Vector3`、`Fixed` 等接口与类型。TSEggy CLI 负责把 TypeScript 转换成 Lua，这些运行时接口与调用规范仍以编辑器官方文档为准。
+根据蛋仔编辑器的 [Lua 快速入门](https://u5-creator.s3.game.163.com/manual/pc_md/lua/lua_quickstart.html)，Lua 脚本可通过 `require("helper")` 加载模块；需要被蛋码调用的函数使用 EmmyLua 风格的 `---@export`、`---@desc`、`---@param`、`---@return` 注释标记；编辑器运行时还提供了 `GameAPI`、`LuaAPI`、`EVENT`、`math.Vector3`、`Fixed` 等接口与类型。TSEggy CLI 负责把 TypeScript 转换成 Lua，这些运行时接口与调用规范仍以编辑器官方文档为准。
+
+## 演示视频
+
+<iframe src="https://player.bilibili.com/player.html?isOutside=true&aid=115423186062429&bvid=BV1VWsVzrEGC&cid=33329251000&p=1" scrolling="no" frameborder="no" framespacing="0" allowfullscreen="true" loading="lazy" style="border: none; width: 100%; height: 100%; aspect-ratio: 16 / 9;"></iframe>
 
 ## 安装与初始化
 
-使用前需要安装 Node.js（项目声明要求 `>=16.0.0`），然后全局安装 CLI：
+使用前需要[安装 Node.js](https://nodejs.org/zh-cn)（项目声明要求 `>=16.0.0`），然后全局安装 CLI：
 
 ```bash
 npm install -g tseggy
@@ -90,9 +94,9 @@ tseggy init -i
 
 ## 已知问题
 
-- **维护不活跃**：截至 2026-12-06，GitHub 与 npm 均停留在 2026-07-31 的 2.0.0，Gitee 更是停留在 2025-10-23；两个仓库都没有活跃的 Issue 讨论，使用前请自行评估维护风险。
+- **维护不活跃**：截至 2026-12-06，GitHub 与 npm 均停留在 2026-07-31 的 2.0.0，Gitee 更是停留在 2025-10-23；两个仓库都没有活跃的 Issue 讨论，使用前请自行评估维护风险（水杨酸酸现在正在备战高考，[详情见此](https://www.bilibili.com/opus/1260904047706112000)）。
 - **仓库与包元数据不一致**：npm 包 `tseggy` 的仓库与问题反馈地址仍指向旧的 `EggyParty-TypeScript`，而不是当前的 `TSeggy_CLI` 仓库，反馈问题时可能找不到正确入口。
-- **文档存在冲突**：Gitee 与 GitHub 的 TypeScript 支持范围描述不同，异步、复杂泛型等高级特性不建议直接用于生产地图，应先在编辑器中验证。
+- **文档存在冲突**：Gitee 与 GitHub 的 TypeScript 支持范围描述不同，异步、复杂泛型等高级特性不建议直接用于需要公开发布的地图，应先在编辑器中验证。
 - **类型声明可能滞后**：项目自带的编辑器 API 声明基于整理时的版本；官方 API 更新后，部分接口、事件结构或枚举可能需要自行补充。
 - **运行时差异需要手动适配**：向量运算、定点数转换、事件数据结构等与原生 Lua 写法不同，生成代码能通过编译不代表在蛋仔编辑器中一定正确运行。
 - **生成结果不会自动进入编辑器**：默认仍需把 `.lua` 文件复制到编辑器脚本目录，或自行把 `outputDir` 指向正确位置。
@@ -102,9 +106,9 @@ tseggy init -i
 - [项目 README（GitHub）](https://github.com/syss11/TSeggy_CLI)
 - [蛋仔编辑器 Lua 快速入门](https://u5-creator.s3.game.163.com/manual/pc_md/lua/lua_quickstart.html)
 - [蛋仔编辑器 EggyAPI 手册](https://u5-creator.s3.game.163.com/manual/pc_md/lua/EggyAPI.html)
-- [Eggitor 官方文档](https://u5-creator.s3.game.163.com/manual)
+- [蛋仔编辑器官方文档](https://u5-creator.s3.game.163.com/manual)
 
 ## 注意事项
 
 - TSEggy CLI 是第三方开源工具，并非《蛋仔派对》官方出品；本站仅提供相关链接与说明，不提供技术等相关支持。
-- 《蛋仔派对》是网易游戏的注册商标；本项目与网易无隶属或赞助关系。
+- 《蛋仔派对》是网易游戏的注册商标；该项目与网易无隶属或赞助关系。

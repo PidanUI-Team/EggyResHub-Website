@@ -3,18 +3,18 @@ title: Pidan UI硬件监控灵动岛
 date: 2026-12-06 16:30:00
 categories: [美化工具]
 tags: [美化工具, 开源工具]
-description: Pidan UI硬件监控灵动岛是一款基于.NET 10与WPF开发的蛋仔风Windows桌面硬件监控工具，可在顶部胶囊中显示CPU、内存、GPU、磁盘与网速等状态。
+description: Pidan UI 硬件监控灵动岛是一款基于 .NET 10 与 WPF 开发的蛋仔风 Windows 桌面硬件监控工具，可在顶部胶囊中显示 CPU、内存、GPU、磁盘与网速等状态。
 stickypost: true
 cover: https://img.remit.ee/i/KRmcjwYqiJgf
 ---
 
-> 提示：本资源是[Eggy UI & Pidan UI](/resources/eggy-ui-and-pidan-ui)的一部分。
+> 提示：本资源是 [Eggy UI & Pidan UI](/resources/eggy-ui-and-pidan-ui) 的一部分。
 
-Pidan UI硬件监控灵动岛是一款由[Pidan UI团队](https://github.com/PidanUI-Team)开发的蛋仔风 Windows 桌面硬件监控工具，基于.NET 10与WPF构建。项目由Python/tkinter版[PIDAN-UI-LINDONG-EGGY](https://github.com/PidanUI-Team/PIDAN-UI-LINDONG-EGGY)重写而来，将常用硬件状态整合到顶部居中的灵动岛胶囊中。
+Pidan UI 硬件监控灵动岛是一款由 [Pidan UI 团队](https://github.com/PidanUI-Team)开发的蛋仔风 Windows 桌面硬件监控工具，基于 .NET 10 与 WPF 构建。项目由 Python/tkinter 版[PIDAN-UI-LINDONG-EGGY](https://github.com/PidanUI-Team/PIDAN-UI-LINDONG-EGGY) 重写而来，将常用硬件状态整合到顶部居中的灵动岛胶囊中。
 
 ## 主要特性
 
-- 顶部居中胶囊显示CPU、内存、GPU、磁盘与网速（同时显示下行与上行），台式机自动隐藏电池列。
+- 顶部居中胶囊显示 CPU、内存、GPU、磁盘与网速（同时显示下行与上行），台式机自动隐藏电池列。
 - 支持多显卡逐卡切换，默认显示占用率最高的显卡。
 - 内置深色、粉白、冷白与薄荷四套主题，支持图片轮换与轮换间隔设置。
 - 支持单实例运行、鼠标拖动、系统托盘、开机自启与全屏自动隐藏。
@@ -22,7 +22,7 @@ Pidan UI硬件监控灵动岛是一款由[Pidan UI团队](https://github.com/Pid
 
 ## 演示截图
 
-![Pidan UI硬件监控灵动岛演示截图](https://img.remit.ee/i/KRmcjwYqiJgf)
+![Pidan UI 硬件监控灵动岛演示截图](https://img.remit.ee/i/KRmcjwYqiJgf)
 
 ## 下载
 
@@ -32,12 +32,12 @@ Pidan UI硬件监控灵动岛是一款由[Pidan UI团队](https://github.com/Pid
 
 ## 社区
 
-见[Eggy UI & Pidan UI](/resources/eggy-ui-and-pidan-ui#社区)。
+见 [Eggy UI & Pidan UI](/resources/eggy-ui-and-pidan-ui#社区)。
 
 ## 运行要求
 
-- Windows 10 1703及以上系统。
-- 需安装.NET 10 Desktop Runtime。
+- Windows 10 1703 及以上系统。
+- 需安装 .NET 10 Desktop Runtime。
 
 ## 注意事项
 
